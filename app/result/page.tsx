@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useDraft, type Platform } from "@/components/DraftProvider";
+import { PromptSection } from "@/components/PromptSection";
 import { HASHTAGS, appendHashtags } from "@/lib/templates";
 
 const PLATFORMS: { key: Platform; label: string }[] = [
@@ -87,6 +88,8 @@ export default function ResultPage() {
           {finalText}
         </p>
       </section>
+
+      <PromptSection platform={platform} />
     </main>
   );
 }

@@ -9,6 +9,7 @@ import {
   buildXDraft,
   type Answers,
 } from "@/lib/templates";
+import type { Tone } from "@/lib/prompt";
 
 export type Platform = "instagram" | "x";
 type Drafts = Record<Platform, string>;
@@ -21,6 +22,8 @@ type DraftContextValue = {
   updateDraft: (platform: Platform, text: string) => void;
   tags: string[]; // Instagram用に選んだハッシュタグ
   toggleTag: (tag: string) => void;
+  tone: Tone; // AIへの指示文の雰囲気
+  setTone: (tone: Tone) => void;
 };
 
 const emptyAnswers: Answers = {
@@ -36,6 +39,7 @@ export function DraftProvider({ children }: { children: React.ReactNode }) {
   const [answers, setAnswers] = useState(emptyAnswers);
   const [drafts, setDrafts] = useState<Drafts | null>(null);
   const [tags, setTags] = useState<string[]>([]);
+  const [tone, setTone] = useState<Tone>("やさしい");
 
   function updateAnswer(key: keyof Answers, value: string) {
     setAnswers((current) => ({ ...current, [key]: value }));
@@ -71,6 +75,8 @@ export function DraftProvider({ children }: { children: React.ReactNode }) {
         updateDraft,
         tags,
         toggleTag,
+        tone,
+        setTone,
       }}
     >
       {children}
