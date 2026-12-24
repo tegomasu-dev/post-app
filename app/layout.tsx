@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DraftProvider } from "@/components/DraftProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <DraftProvider>{children}</DraftProvider>
+      </body>
     </html>
   );
 }
