@@ -26,8 +26,8 @@ function toSentence(text: string): string {
 }
 
 export function buildInstagramDraft(answers: Answers): string {
-  // 「忙しい人へ」と入力されても「へへ」にならないようにする
-  const audience = trimPunctuation(answers.audience).replace(/へ$/, "");
+  // 「忙しい人へ」「忙しい人に」と入力されても「へへ」「にへ」にならないようにする
+  const audience = trimPunctuation(answers.audience).replace(/[へに]$/, "");
 
   return [
     `今日は、${toSentence(answers.habit)}`,
