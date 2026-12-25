@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useDraft, type Platform } from "@/components/DraftProvider";
 import { PromptSection } from "@/components/PromptSection";
+import { XCounter } from "@/components/XCounter";
 import { HASHTAGS, appendHashtags } from "@/lib/templates";
 
 const PLATFORMS: { key: Platform; label: string }[] = [
@@ -62,6 +63,7 @@ export default function ResultPage() {
           className="w-full rounded-lg border border-gray-400 p-3 text-base"
         />
       </label>
+      {platform === "x" && <XCounter text={finalText} />}
 
       {platform === "instagram" && (
         <div className="mt-4">
