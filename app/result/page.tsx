@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { CopyButton } from "@/components/CopyButton";
 import { useDraft, type Platform } from "@/components/DraftProvider";
 import { PromptSection } from "@/components/PromptSection";
 import { XCounter } from "@/components/XCounter";
@@ -89,6 +90,9 @@ export default function ResultPage() {
         <p className="mt-2 whitespace-pre-wrap wrap-break-word rounded-lg border border-dashed border-gray-400 p-3">
           {finalText}
         </p>
+        <div className="mt-4">
+          <CopyButton text={finalText} label="下書きをコピー" />
+        </div>
       </section>
 
       <PromptSection platform={platform} />
