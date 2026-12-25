@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 健康習慣の投稿下書きメーカー
 
-## Getting Started
+健康習慣を発信したいのにうまくまとめられない人が、4つの質問に答えるだけで、InstagramとXの投稿の下書きを作れるアプリです。
 
-First, run the development server:
+公開URL：（デプロイ後に記入）
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## スクリーンショット
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| 質問の入力画面 | 結果画面（表現チェックと確認欄） |
+| --- | --- |
+| ![入力画面](docs/screenshots/input.png) | ![結果画面](docs/screenshots/result.png) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 主な機能
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- 4つの質問から、Instagram用とX用の下書きを作成
+- 下書きの手直し、ハッシュタグの付け外し、コピー
+- AIに貼り付ける指示文の作成とコピー（雰囲気は「やさしい／元気／落ち着いた」）
+- Xの文字数表示（超えると色で知らせる。目安です）
+- 表現チェック（「治る」「痩せる」などの言葉に色を付ける）と、投稿前の確認欄
 
-## Learn More
+## 使い方
 
-To learn more about Next.js, take a look at the following resources:
+1. 4つの質問に答えて「下書きを作る」を押す
+2. Instagram用かX用を選び、下書きを手直しする
+3. もっと自然な文章にしたいときは、指示文をコピーしてAIに貼り、できた文を手直し欄に貼る
+4. 色が付いた言葉と確認欄を見直して、「下書きをコピー」を押す
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 注意
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- 表現チェックと確認欄は補助です。法律や会社の規約に合うことは保証しません。
+- このアプリは、入力内容を外部に送らず、保存もしません。指示文をAIに貼ると、内容はそのAIのサービスに送られます。
 
-## Deploy on Vercel
+## 技術スタック
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Next.js / TypeScript
+- Tailwind CSS
+- Vercel
+- データベース、ログイン、外部APIは使っていません
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 開発で使ったClaude Codeの機能
+
+- `/init` で CLAUDE.md を作成し、プロジェクトのルールを追記
+- Plan Mode で「設計 → 確認 → 実装」の順に開発
+- Gitで、機能ごとに小さくコミット
+
+要件定義書：[docs/requirements.md](docs/requirements.md)
