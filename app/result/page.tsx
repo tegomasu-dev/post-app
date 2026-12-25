@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ConfirmChecklist } from "@/components/ConfirmChecklist";
 import { CopyButton } from "@/components/CopyButton";
 import { useDraft, type Platform } from "@/components/DraftProvider";
+import { HighlightPreview } from "@/components/HighlightPreview";
 import { PromptSection } from "@/components/PromptSection";
 import { XCounter } from "@/components/XCounter";
 import { HASHTAGS, appendHashtags } from "@/lib/templates";
@@ -87,9 +89,8 @@ export default function ResultPage() {
 
       <section className="mt-6">
         <h2 className="font-bold">コピーされる文</h2>
-        <p className="mt-2 whitespace-pre-wrap wrap-break-word rounded-lg border border-dashed border-gray-400 p-3">
-          {finalText}
-        </p>
+        <HighlightPreview text={finalText} />
+        <ConfirmChecklist />
         <div className="mt-4">
           <CopyButton text={finalText} label="下書きをコピー" />
         </div>
